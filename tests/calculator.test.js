@@ -70,6 +70,9 @@
     near(list[1].gain, 160.1529);
     near(list[2].gain, 99.076);
   });
+  test('Without ad spend, advertising cost is not suggested as a change', function () {
+    same(api.levers(example({ adSpend: 0 })).some(function (l) { return l.id === 'cpa'; }), false);
+  });
   test('Invalid values are named', function () {
     var errors = api.validate(example({ orderValue: 0, refundRate: 1.2, orders: NaN, reportedOrders: -1 }));
     same(Object.keys(errors).sort().join(), 'orderValue,orders,refundRate,reportedOrders');
