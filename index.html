@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad Profit Calculator: break-even ROAS and cost per order</title>
+<meta name="description" content="Free calculator for eCommerce owners. Find your break-even ROAS, the most you can pay per order and the real profit after advertising.">
+<link rel="canonical" href="https://sanwarhshuvo.github.io/ad-profit-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ad Profit Calculator">
+<meta property="og:description" content="Find your break-even ROAS, the most you can pay per order and the real profit after advertising.">
+<meta property="og:url" content="https://sanwarhshuvo.github.io/ad-profit-calculator/">
+<meta property="og:image" content="https://sanwarhshuvo.github.io/ad-profit-calculator/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6'/%3E%3Cpath d='M7 23l7-8 5 4 7-10' fill='none' stroke='%2339FF14' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Ad Profit Calculator",
+  "url": "https://sanwarhshuvo.github.io/ad-profit-calculator/",
+  "description": "Finds the break-even ROAS, the most an owner can pay per order and the real profit after advertising.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any modern web browser",
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Person",
+    "name": "Sanwar H Shuvo",
+    "jobTitle": "Business Development, Brand Strategy & Growth Expert",
+    "url": "https://www.sanwarhshuvo.com/",
+    "sameAs": ["https://github.com/sanwarHshuvo", "https://www.linkedin.com/in/sanwarhshuvo/"]
+  }
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="owner"><a href="https://github.com/sanwarHshuvo">Sanwar H Shuvo</a></p>
+    <h1>Ad Profit Calculator</h1>
+    <p class="lead">Find out whether your advertising makes money, the most you can pay for an order and which change would help most.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="columns">
+    <form id="calculator" novalidate>
+      <p class="example">These are example numbers. Replace them with your own. Nothing you type leaves your browser.</p>
+
+      <fieldset>
+        <legend>One average order</legend>
+        <div class="field">
+          <label for="currency">Currency</label>
+          <select id="currency" name="currency">
+            <option value="GBP" selected>GBP, British pound</option>
+            <option value="USD">USD, US dollar</option>
+            <option value="EUR">EUR, euro</option>
+            <option value="CAD">CAD, Canadian dollar</option>
+            <option value="AUD">AUD, Australian dollar</option>
+            <option value="AED">AED, UAE dirham</option>
+            <option value="SAR">SAR, Saudi riyal</option>
+            <option value="BDT">BDT, Bangladeshi taka</option>
+            <option value="INR">INR, Indian rupee</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="orderValue">Average order value, without tax</label>
+          <input id="orderValue" name="orderValue" type="number" min="0" step="any" inputmode="decimal" value="48" aria-describedby="orderValue-error">
+          <p class="error" id="orderValue-error"></p>
+        </div>
+        <div class="field">
+          <label for="productCost">Product cost per order</label>
+          <input id="productCost" name="productCost" type="number" min="0" step="any" inputmode="decimal" value="17" aria-describedby="productCost-error">
+          <p class="error" id="productCost-error"></p>
+        </div>
+        <div class="field">
+          <label for="deliveryCost">Packing and delivery you pay per order</label>
+          <input id="deliveryCost" name="deliveryCost" type="number" min="0" step="any" inputmode="decimal" value="4.5" aria-describedby="deliveryCost-error">
+          <p class="error" id="deliveryCost-error"></p>
+        </div>
+        <div class="field">
+          <label for="paymentFeeRate">Payment fees, % of order value</label>
+          <input id="paymentFeeRate" name="paymentFeeRate" type="number" min="0" max="100" step="any" inputmode="decimal" value="2.9" aria-describedby="paymentFeeRate-error">
+          <p class="error" id="paymentFeeRate-error"></p>
+        </div>
+        <div class="field">
+          <label for="refundRate">Refunded orders, %</label>
+          <input id="refundRate" name="refundRate" type="number" min="0" max="100" step="any" inputmode="decimal" value="6" aria-describedby="refundRate-error">
+          <p class="error" id="refundRate-error"></p>
+        </div>
+        <div class="check">
+          <input id="returnsResold" name="returnsResold" type="checkbox" checked>
+          <label for="returnsResold">Returned products can be sold again</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your advertising in one period</legend>
+        <div class="field">
+          <label for="adSpend">Ad spend</label>
+          <input id="adSpend" name="adSpend" type="number" min="0" step="any" inputmode="decimal" value="1200" aria-describedby="adSpend-error">
+          <p class="error" id="adSpend-error"></p>
+        </div>
+        <div class="field">
+          <label for="orders">Orders from advertising, counted in your store</label>
+          <input id="orders" name="orders" type="number" min="0" step="any" inputmode="decimal" value="62" aria-describedby="orders-error">
+          <p class="error" id="orders-error"></p>
+        </div>
+        <div class="field">
+          <label for="reportedOrders">Orders the ad platform reports (optional)</label>
+          <input id="reportedOrders" name="reportedOrders" type="number" min="0" step="any" inputmode="decimal" value="78" aria-describedby="reportedOrders-error">
+          <p class="error" id="reportedOrders-error"></p>
+        </div>
+        <div class="field">
+          <label for="targetMargin">Profit you want to keep, % of order value</label>
+          <input id="targetMargin" name="targetMargin" type="number" min="0" max="100" step="any" inputmode="decimal" value="10" aria-describedby="targetMargin-error">
+          <p class="error" id="targetMargin-error"></p>
+        </div>
+      </fieldset>
+      <button type="reset" class="quiet">Back to the example</button>
+    </form>
+
+    <div class="output">
+      <p id="notice" class="notice" role="status" hidden>Correct the marked fields to see your result.</p>
+      <div id="result">
+        <section id="verdict" class="verdict" aria-live="polite">
+          <h2 id="verdict-title"></h2>
+          <p id="verdict-text"></p>
+        </section>
+
+        <dl class="metrics">
+          <div><dt>Most you can pay per order</dt><dd id="break-even-cpa"></dd></div>
+          <div><dt>You pay per order</dt><dd id="cpa"></dd></div>
+          <div><dt>Break-even ROAS</dt><dd id="break-even-roas"></dd></div>
+          <div><dt>Your ROAS</dt><dd id="roas"></dd></div>
+          <div><dt>ROAS for your target</dt><dd id="target-roas"></dd></div>
+          <div><dt>Profit after ads</dt><dd id="profit"></dd></div>
+        </dl>
+
+        <section id="reporting-section">
+          <h2>Can you trust the reported number?</h2>
+          <p id="reporting"></p>
+        </section>
+
+        <section id="levers-section">
+          <h2>Which change adds the most profit</h2>
+          <ol id="levers"></ol>
+        </section>
+
+        <section>
+          <h2>Where the money from one order goes</h2>
+          <table>
+            <tbody>
+              <tr><th scope="row">Order value</th><td id="row-value"></td></tr>
+              <tr><th scope="row">Refunds</th><td id="row-refunds"></td></tr>
+              <tr><th scope="row">Product cost</th><td id="row-product"></td></tr>
+              <tr><th scope="row">Packing and delivery</th><td id="row-delivery"></td></tr>
+              <tr><th scope="row">Payment fees</th><td id="row-fees"></td></tr>
+              <tr class="total"><th scope="row">Left before advertising</th><td id="row-contribution"></td></tr>
+              <tr><th scope="row">Advertising</th><td id="row-ads"></td></tr>
+              <tr class="total"><th scope="row">Profit per order</th><td id="row-profit"></td></tr>
+            </tbody>
+          </table>
+          <p class="note">Before fixed costs such as salaries, rent and software.</p>
+        </section>
+
+        <button type="button" id="copy">Copy the summary</button>
+        <span id="copy-status" role="status"></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="explain">
+    <h2>Questions owners ask</h2>
+    <h3>What is break-even ROAS?</h3>
+    <p>Return on ad spend (ROAS) is order value divided by ad spend. Break-even ROAS is the point where advertising neither makes nor loses money. It equals the average order value divided by what an order leaves after refunds, product, delivery and payment fees.</p>
+    <h3>Why can a high ROAS still lose money?</h3>
+    <p>ROAS ignores your costs. A store that keeps 25% of each order after costs needs a ROAS of 4 just to break even, so a ROAS of 3 is a loss.</p>
+    <h3>Why does the ad platform report more orders than the store?</h3>
+    <p>Platforms can credit the same order to more than one ad, count orders after a view, or receive a duplicate signal. Use store orders for profit decisions, then find the cause with the <a href="https://github.com/sanwarHshuvo/ga4-gtm-tracking-audit-kit">GA4 and GTM Tracking Audit Kit</a>.</p>
+    <h3>How are refunds counted?</h3>
+    <p>A refunded order loses its revenue. Delivery and payment fees are still paid. The product cost is recovered only if you tick that returned products can be sold again.</p>
+  </section>
+
+  <section class="contact">
+    <h2>Want the numbers behind your next budget checked?</h2>
+    <p>I am Sanwar H Shuvo, a Business Development, Brand Strategy &amp; Growth Expert. I connect business direction, brand, website, advertising and tracking for owner-led businesses.</p>
+    <p><a class="button" href="https://www.linkedin.com/in/sanwarhshuvo/">Message me on LinkedIn</a> <a href="https://www.sanwarhshuvo.com/contact-us/">or use my website</a></p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Clear Direction. Stronger Brands. Focused Growth. <a href="https://github.com/sanwarHshuvo/ad-profit-calculator">See the code on GitHub</a>.</p>
+</footer>
+<script src="src/calculator.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
