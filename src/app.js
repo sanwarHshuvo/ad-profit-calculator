@@ -58,7 +58,7 @@
     switch (result.status) {
       case 'no-margin':
         return ['No room for advertising',
-          'Each order loses money before you pay for a single ad. Fix the price, product cost, delivery or refunds first.'];
+          'An order leaves nothing to pay for advertising. Fix the price, product cost, delivery or refunds first.'];
       case 'planning':
         return ['Your limit before you spend',
           'Pay less than ' + money(result.contribution) + ' in advertising per order to make a profit.'];

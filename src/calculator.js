@@ -73,9 +73,9 @@
       { id: 'orderValue', change: { orderValue: input.orderValue * 1.1 } },
       { id: 'productCost', change: { productCost: input.productCost * 0.9 } },
       { id: 'deliveryCost', change: { deliveryCost: input.deliveryCost * 0.9 } },
-      { id: 'refundRate', change: { refundRate: input.refundRate * 0.9 } },
-      { id: 'cpa', change: { orders: input.orders / 0.9 } }
+      { id: 'refundRate', change: { refundRate: input.refundRate * 0.9 } }
     ];
+    if (input.adSpend > 0) changes.push({ id: 'cpa', change: { orders: input.orders / 0.9 } });
     return changes.map(function (item) {
       return { id: item.id, gain: calculate(withChange(input, item.change)).profit - base };
     }).sort(function (a, b) { return b.gain - a.gain; });
