@@ -4,7 +4,7 @@ A free web tool that shows an eCommerce owner whether advertising makes money, t
 
 **[Open the live calculator](https://sanwarhshuvo.github.io/ad-profit-calculator/)**
 
-**Status:** version 1.0, December 2026. Ready to use. It opens with example numbers that you replace with your own.
+**Status:** version 1.1, December 2026. Ready to use. It opens with example numbers that you replace with your own.
 
 ## The problem
 
@@ -19,6 +19,7 @@ Ad platforms report return on ad spend (ROAS). ROAS leaves out product cost, del
 
 ## How it is built
 
+- Coded with Claude. The formulas are written out below and tested, so you can check the result and not only trust it.
 - Plain JavaScript, HTML and CSS. No libraries, no build step, no cookies and no analytics.
 - Everything runs in the browser. The numbers are never sent anywhere.
 - The formulas live in [`src/calculator.js`](src/calculator.js), separate from the page code in [`src/app.js`](src/app.js), so they can be tested alone.
@@ -43,7 +44,11 @@ Click **Code**, then **Download ZIP**, unzip it and open `index.html`.
 
 ## Related
 
-If the ad platform and the store disagree, find the cause with the [GA4 and GTM Tracking Audit Kit](https://github.com/sanwarHshuvo/ga4-gtm-tracking-audit-kit). To decide what to do first, use the [Brand and Growth Clarity Kit](https://github.com/sanwarHshuvo/brand-growth-clarity-kit).
+If GA4 or Google Ads and the store disagree, find the cause with the [GA4 and GTM Tracking Audit Kit](https://github.com/sanwarHshuvo/ga4-gtm-tracking-audit-kit). For Meta Ads, first check that the browser and server events share the same event name and event ID, or one sale can be counted twice. To decide what to do first, use the [Brand and Growth Clarity Kit](https://github.com/sanwarHshuvo/brand-growth-clarity-kit).
+
+## Want your numbers checked for you?
+
+[Send a project brief](https://www.sanwarhshuvo.com/contact-us/) with your store link, your 90-day goal and what stands in the way.
 
 ## License and contact
 

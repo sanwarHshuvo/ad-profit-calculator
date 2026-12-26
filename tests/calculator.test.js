@@ -47,6 +47,9 @@
   test('Status: profitable but below target', function () { same(api.calculate(example()).status, 'below-target'); });
   test('Status: on target', function () { same(api.calculate(example({ orders: 75 })).status, 'on-target'); });
   test('Status: loss', function () { same(api.calculate(example({ orders: 40 })).status, 'loss'); });
+  test('Status: break-even is not called profitable', function () {
+    same(api.calculate(example({ orderValue: 50, productCost: 25, deliveryCost: 0, paymentFeeRate: 0, refundRate: 0, adSpend: 1000, orders: 40 })).status, 'break-even');
+  });
   test('Status: no margin', function () {
     var r = api.calculate(example({ productCost: 60 }));
     same(r.status, 'no-margin');

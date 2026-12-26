@@ -56,7 +56,7 @@ input[aria-invalid="true"] { border: 2px solid var(--ink); background: #fff8d1; 
 .verdict h2 { font-size: 1.5rem; }
 .verdict p { margin: 0; }
 .verdict.on-target, .verdict.planning { background: var(--green); color: var(--ink); }
-.verdict.below-target { background: var(--yellow); color: var(--ink); }
+.verdict.below-target, .verdict.break-even { background: var(--yellow); color: var(--ink); }
 .notice { background: var(--soft); padding: 1rem; border-radius: 8px; }
 
 .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin: 0 0 1.75rem; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }

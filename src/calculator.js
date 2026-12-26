@@ -29,6 +29,7 @@
   function statusOf(result, input) {
     if (result.contribution <= 0) return 'no-margin';
     if (input.adSpend === 0) return 'planning';
+    if (Math.abs(result.profit) < 0.005) return 'break-even';
     if (result.profit < 0) return 'loss';
     if (result.targetCpa <= 0 || result.cpa > result.targetCpa) return 'below-target';
     return 'on-target';

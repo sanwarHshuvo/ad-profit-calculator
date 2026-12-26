@@ -68,6 +68,9 @@
             ? 'The budget has produced no orders so far.'
             : 'You pay ' + money(result.cpa) + ' per order and each order leaves ' + money(result.contribution) + '.')
           + ' The loss is ' + money(-result.profit) + ' in this period.'];
+      case 'break-even':
+        return ['Advertising only breaks even',
+          'You pay ' + money(result.cpa) + ' per order and each order leaves the same amount, so no profit is left.'];
       case 'below-target':
         return ['Profitable, but below your target',
           result.targetCpa > 0
